@@ -99,10 +99,10 @@
             </div>
           </div>
 
-          <!-- Title / Position Input -->
+          <!-- Title / Position Input (Line 1) -->
           <div class="field-group">
             <label for="recipientTitle">
-              Chức danh / Đơn vị
+              Chức danh / Đơn vị (dòng 1)
             </label>
             <div class="input-wrap">
               <input
@@ -110,10 +110,28 @@
                 id="recipientTitle"
                 name="recipientTitle"
                 value="Marketing Team Leader - iSMART Education"
-                placeholder="VD: Hiệu trưởng - Trường THCS..."
+                placeholder="VD: Hiệu trưởng"
                 autocomplete="off"
               />
-              <button type="button" class="clear-btn" data-clear="recipientTitle" aria-label="Xóa chức danh">&times;</button>
+              <button type="button" class="clear-btn" data-clear="recipientTitle" aria-label="Xóa chức danh dòng 1">&times;</button>
+            </div>
+          </div>
+
+          <!-- Title / Organization Input (Line 2 - Optional) -->
+          <div class="field-group">
+            <label for="recipientTitle2">
+              Đơn vị / Chức danh dòng 2 <span class="optional-tag">(tùy chọn)</span>
+            </label>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="recipientTitle2"
+                name="recipientTitle2"
+                value=""
+                placeholder="VD: Trường Liên cấp Ngôi Sao Hà Nội (để trống nếu không cần)"
+                autocomplete="off"
+              />
+              <button type="button" class="clear-btn" data-clear="recipientTitle2" aria-label="Xóa dòng 2">&times;</button>
             </div>
           </div>
 

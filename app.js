@@ -4,6 +4,7 @@
   const DEFAULTS = {
     name: 'Bà Tạ Thị Phương Thanh',
     title: 'Marketing Team Leader - iSMART Education',
+    title2: '',
     pronoun: 'Bà',
     subject: 'Thư mời Tọa đàm Chương trình Giáo dục tích hợp Cambridge & Oxford'
   };
@@ -13,6 +14,7 @@
   const previewStage = document.getElementById('previewStage');
   const nameInput = document.getElementById('recipientName');
   const titleInput = document.getElementById('recipientTitle');
+  const title2Input = document.getElementById('recipientTitle2');
   const subjectInput = document.getElementById('emailSubject');
   const resetBtn = document.getElementById('resetBtn');
   const copyRichBtn = document.getElementById('copyRichBtn');
@@ -29,6 +31,7 @@
   let state = {
     name: DEFAULTS.name,
     title: DEFAULTS.title,
+    title2: DEFAULTS.title2,
     pronoun: DEFAULTS.pronoun,
     manualPronoun: false
   };
@@ -70,18 +73,24 @@
     return state.pronoun || DEFAULTS.pronoun;
   }
 
-  function buildEmailTableHtml({ name, title, pronoun }, isPreview) {
+  function buildEmailTableHtml({ name, title, title2, pronoun }, isPreview) {
     const safeName = escapeHtml(name.trim() || DEFAULTS.name);
     const safeTitle = escapeHtml(title.trim());
+    const safeTitle2 = escapeHtml((title2 || '').trim());
     const safePronoun = escapeHtml(pronoun || DEFAULTS.pronoun);
     const bannerSrc = window.EMAIL_BANNER_SRC || '';
 
     const nameAttr = isPreview ? ' data-preview-field="name"' : '';
     const titleAttr = isPreview ? ' data-preview-field="title"' : '';
+    const title2Attr = isPreview ? ' data-preview-field="title2"' : '';
     const pronounAttr = isPreview ? ' data-preview-field="pronoun"' : '';
 
     const titleHtml = safeTitle
       ? `\n                    <div${titleAttr} style="margin-top:3px;font-size:14.5px;line-height:1.45;font-weight:400;font-style:italic;color:#22366e;">\n                      ${safeTitle}\n                    </div>`
+      : '';
+
+    const title2Html = safeTitle2
+      ? `\n                    <div${title2Attr} style="margin-top:2px;font-size:14.5px;line-height:1.45;font-weight:400;font-style:italic;color:#22366e;">\n                      ${safeTitle2}\n                    </div>`
       : '';
 
     return `<table role="presentation" align="center" width="640" cellpadding="0" cellspacing="0" border="0" style="width:640px;max-width:100%;margin:0 auto;background-color:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #d5e6f7;">
@@ -105,7 +114,7 @@
                   <td valign="top" style="padding:0;font-family:'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;">
                     <div${nameAttr} style="font-size:15.5px;line-height:1.45;font-weight:700;color:#142b6f;">
                       ${safeName}
-                    </div>${titleHtml}
+                    </div>${titleHtml}${title2Html}
                   </td>
                 </tr>
               </table>
@@ -357,13 +366,16 @@
 </html>`;
   }
 
-  function buildPlainText({ name, title, pronoun }) {
+  function buildPlainText({ name, title, title2, pronoun }) {
     const cleanName = name.trim() || DEFAULTS.name;
     const cleanTitle = title.trim();
+    const cleanTitle2 = (title2 || '').trim();
     const cleanPronoun = pronoun || DEFAULTS.pronoun;
+    const headerLines = [`Kính gửi: ${cleanName}`];
+    if (cleanTitle) headerLines.push(cleanTitle);
+    if (cleanTitle2) headerLines.push(cleanTitle2);
     return [
-      `Kính gửi: ${cleanName}`,
-      cleanTitle ? cleanTitle : '',
+      ...headerLines,
       '',
       'Trong bối cảnh giáo dục phổ thông Việt Nam đang đẩy mạnh hội nhập quốc tế, cùng với những chuyển biến về chính sách và định hướng phát triển giáo dục, việc lựa chọn và triển khai các chương trình giáo dục tích hợp đang mở ra nhiều cơ hội để các nhà trường nâng cao chất lượng học thuật, phát huy bản sắc và tăng cường năng lực cạnh tranh.',
       '',
@@ -391,9 +403,7 @@
       '',
       'Trân trọng kính mời!',
       'iSMART Education — Member of EQuest Education Group'
-    ]
-      .filter((line, idx, arr) => !(line === '' && idx === 1 && !cleanTitle))
-      .join('\n');
+    ].join('\n');
   }
 
   function renderPreview(changedField) {
@@ -565,6 +575,11 @@
     renderPreview('title');
   });
 
+  title2Input.addEventListener('input', (e) => {
+    state.title2 = e.target.value;
+    renderPreview('title2');
+  });
+
   // Clear buttons
   document.querySelectorAll('.clear-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -591,11 +606,13 @@
     state = {
       name: DEFAULTS.name,
       title: DEFAULTS.title,
+      title2: DEFAULTS.title2,
       pronoun: DEFAULTS.pronoun,
       manualPronoun: false
     };
     nameInput.value = DEFAULTS.name;
     titleInput.value = DEFAULTS.title;
+    title2Input.value = DEFAULTS.title2;
     renderPreview('name');
     showToast('Đã khôi phục thông tin mặc định.');
   });
