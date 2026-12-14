@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copy Email Marketing — Tọa đàm Cambridge &amp; Oxford | iSMART Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2.5"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Email Marketing — Thư mời Tọa đàm</h1>
+          <p>iSMART Education &middot; Chương trình Giáo dục tích hợp Cambridge &amp; Oxford</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="viewport-toggle" role="group" aria-label="Chế độ xem trước">
+          <button type="button" class="vp-btn active" data-viewport="desktop" title="Xem bản Desktop (640px)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <span>Desktop</span>
+          </button>
+          <button type="button" class="vp-btn" data-viewport="mobile" title="Xem bản Mobile (375px)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            <span>Mobile</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Left Email Preview + Right Sidebar Controls -->
+  <main class="workspace">
+    <!-- Left: Live Email Preview -->
+    <section class="preview-pane" aria-label="Xem trước nội dung email">
+      <div class="preview-header">
+        <div class="preview-pill">
+          <span class="status-dot"></span>
+          <span>Xem trước trực tiếp</span>
+        </div>
+        <span class="preview-hint">Nội dung cập nhật ngay khi bạn nhập ở thanh bên phải</span>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <div class="email-render-frame" id="emailPreviewContainer">
+          <!-- Rendered email table goes here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Sidebar for Editing Name, Title & Copying -->
+    <aside class="sidebar" aria-label="Tùy chỉnh thông tin người nhận">
+      <div class="sidebar-card">
+        <div class="card-section">
+          <div class="section-title-row">
+            <h2>Thông tin người nhận</h2>
+            <button type="button" class="link-btn" id="resetBtn" title="Khôi phục thông tin mặc định">
+              Đặt lại mặc định
+            </button>
+          </div>
+          <p class="section-desc">
+            Nhập tên và chức danh mới để tự động cập nhật vào thư mời trước khi copy.
+          </p>
+
+          <!-- Name Input -->
+          <div class="field-group">
+            <label for="recipientName">
+              Tên người nhận <span class="required">*</span>
+            </label>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="recipientName"
+                name="recipientName"
+                value="Bà Tạ Thị Phương Thanh"
+                placeholder="VD: Ông Nguyễn Văn A"
+                autocomplete="off"
+              />
+              <button type="button" class="clear-btn" data-clear="recipientName" aria-label="Xóa tên">&times;</button>
+            </div>
+          </div>
+
+          <!-- Title / Position Input -->
+          <div class="field-group">
+            <label for="recipientTitle">
+              Chức danh / Đơn vị
+            </label>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="recipientTitle"
+                name="recipientTitle"
+                value="Marketing Team Leader - iSMART Education"
+                placeholder="VD: Hiệu trưởng - Trường THCS..."
+                autocomplete="off"
+              />
+              <button type="button" class="clear-btn" data-clear="recipientTitle" aria-label="Xóa chức danh">&times;</button>
+            </div>
+          </div>
+
+          <!-- Pronoun Selector -->
+          <div class="field-group">
+            <div class="label-row">
+              <label>Danh xưng trong thư</label>
+              <span class="auto-badge" id="pronounModeBadge">Tự động theo tên</span>
+            </div>
+            <div class="pronoun-pills" id="pronounPills" role="group" aria-label="Chọn danh xưng">
+              <button type="button" class="pill-btn active" data-pronoun="Bà">Bà</button>
+              <button type="button" class="pill-btn" data-pronoun="Ông">Ông</button>
+              <button type="button" class="pill-btn" data-pronoun="Thầy">Thầy</button>
+              <button type="button" class="pill-btn" data-pronoun="Cô">Cô</button>
+              <button type="button" class="pill-btn" data-pronoun="Anh">Anh</button>
+              <button type="button" class="pill-btn" data-pronoun="Chị">Chị</button>
+              <button type="button" class="pill-btn" data-pronoun="Quý vị">Quý vị</button>
+            </div>
+            <p class="field-hint">
+              Áp dụng cho cụm từ <em>"kính mời <strong id="pronounHint1">Bà</strong> tham dự"</em> và <em>"đóng góp của <strong id="pronounHint2">Bà</strong>"</em>.
+            </p>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Primary Copy Actions -->
+        <div class="card-section">
+          <button type="button" class="btn-primary" id="copyRichBtn">
+            <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copyRichLabel">Copy nội dung Email</span>
+          </button>
+          <p class="cta-subtext">
+            Copy đầy đủ định dạng &amp; hình ảnh — mở Gmail/Outlook và bấm <kbd>Ctrl</kbd> + <kbd>V</kbd> để dán.
+          </p>
+
+          <div class="secondary-actions">
+            <button type="button" class="btn-secondary" id="copyHtmlBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>Copy mã HTML</span>
+            </button>
+            <button type="button" class="btn-secondary" id="downloadHtmlBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Tải file .HTML</span>
+            </button>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Email Subject Quick Copy -->
+        <div class="card-section">
+          <div class="label-row">
+            <label for="emailSubject">Tiêu đề email (Subject)</label>
+            <button type="button" class="mini-copy-btn" id="copySubjectBtn">
+              Copy tiêu đề
+            </button>
+          </div>
+          <input
+            type="text"
+            id="emailSubject"
+            class="subject-input"
+            value="Thư mời Tọa đàm Chương trình Giáo dục tích hợp Cambridge & Oxford"
+            readonly
+          />
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Quick Guide -->
+        <div class="card-section guide-box">
+          <h3>Hướng dẫn nhanh</h3>
+          <ol>
+            <li>Nhập <strong>Tên người nhận</strong> và <strong>Chức danh</strong> mới ở trên.</li>
+            <li>Nhấn nút <strong>Copy nội dung Email</strong> màu cam.</li>
+            <li>Mở <strong>Gmail / Outlook</strong>, dán (<kbd>Ctrl+V</kbd>) vào khung soạn thư và gửi.</li>
+          </ol>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/banner-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
